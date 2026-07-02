@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>江苏单招 · 一亿小目标</title>
+    <style>
+        :root{--bg:#1a1a2e;--panel:#16213e;--card:#0f3460;--gold:#e2b04a;--accent:#e94560;--green:#2ecc71;--blue:#3498db;--text:#e0e0e0;--text2:#b0b0b0;--border:#2a3050;--btn:#1e3a5f;--pb:#1a2a40;--warn:#e67e22;}
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#0d1117;color:var(--text);display:flex;justify-content:center;align-items:center;min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);}
+        .gc{width:100%;max-width:500px;background:var(--panel);border-radius:16px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.5);display:flex;flex-direction:column;max-height:100vh;height:100vh;}
+        /* 平板 */
+        @media(min-width:640px){
+            .gc{max-width:620px;border-radius:20px;}
+            .tb{padding:12px 18px;}.tb .age{font-size:19px;}.tb .money{font-size:22px;}.tb .sub{font-size:11px;}
+            .ct{padding:10px 14px;gap:8px;}
+            .card{padding:12px 16px;border-radius:12px;}.card h3{font-size:15px;}.card h4{font-size:13px;}.card p{font-size:12px;}
+            .sr{font-size:12px;padding:4px 0;}.sr .v{font-size:13px;}
+            .btn{padding:8px 14px;font-size:13px;border-radius:8px;}.btn-sm{padding:5px 10px;font-size:11px;}
+            .tn button{padding:7px 4px;font-size:12px;min-width:44px;border-radius:7px;}
+            .bb{padding:10px 18px;}.bb-r .btn{padding:10px;font-size:14px;}
+            .toast{font-size:13px;padding:10px 20px;}
+            .bar-b{height:7px;}
+        }
+        /* 电脑 */
+        @media(min-width:1024px){
+            .gc{max-width:860px;border-radius:24px;}
+            body{padding:10px;}
+            .tb{padding:14px 24px;}.tb .age{font-size:22px;}.tb .money{font-size:26px;}.tb .sub{font-size:12px;}
+            .ct{padding:14px 18px;gap:10px;}
+            .card{padding:16px 20px;border-radius:14px;}.card h3{font-size:17px;}.card h4{font-size:15px;}.card p{font-size:13px;}
+            .sr{font-size:14px;padding:5px 0;}.sr .v{font-size:15px;}
+            .btn{padding:10px 18px;font-size:15px;border-radius:9px;}.btn-sm{padding:6px 12px;font-size:12px;}
+            .tn button{padding:9px 6px;font-size:13px;min-width:50px;border-radius:8px;}
+            .bb{padding:12px 24px;}.bb-r .btn{padding:12px;font-size:16px;}
+            .toast{font-size:15px;padding:12px 24px;}
+            .bar-b{height:8px;}
+            .mod{max-width:550px;padding:20px;}.mod h3{font-size:18px;}
+        }
+        .tb{background:var(--card);padding:8px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--border);flex-shrink:0;}
+        .tb .age{font-size:16px;font-weight:bold;color:var(--gold);}
+        .tb .money{font-size:18px;font-weight:bold;color:var(--green);}
+        .tb .sub{font-size:9px;color:var(--text2);}
+        .ct{flex:1;overflow-y:auto;padding:6px 8px;display:flex;flex-direction:column;gap:5px;-webkit-overflow-scrolling:touch;}
+        .ct::-webkit-scrollbar{width:3px;}.ct::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+        .tn{display:flex;gap:2px;flex-wrap:wrap;flex-shrink:0;}
+        .tn button{flex:1;min-width:38px;padding:5px 2px;background:var(--btn);color:var(--text2);border:1px solid var(--border);border-radius:5px;cursor:pointer;font-size:10px;transition:all 0.2s;}
+        .tn button.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+        .tn button:active{transform:scale(0.95);}
+        .tp{display:none;flex-direction:column;gap:5px;}.tp.active{display:flex;}
+        .card{background:var(--card);border-radius:8px;padding:9px 11px;border:1px solid var(--border);}
+        .card h3{font-size:13px;margin-bottom:4px;color:var(--gold);}.card h4{font-size:11px;margin-bottom:3px;color:var(--blue);}
+        .card p{font-size:10px;line-height:1.5;color:var(--text2);}
+        .sr{display:flex;justify-content:space-between;align-items:center;padding:2px 0;font-size:10px;border-bottom:1px solid rgba(255,255,255,0.04);}
+        .sr:last-child{border-bottom:none;}.sr .l{color:var(--text2);}.sr .v{color:var(--text);font-weight:bold;font-size:11px;}
+        .btn{padding:6px 10px;border:none;border-radius:6px;cursor:pointer;font-size:11px;font-weight:bold;transition:all 0.15s;color:#fff;}.btn:active{transform:scale(0.94);}
+        .btn-a{background:var(--blue);}.btn-p{background:var(--accent);}.btn-s{background:var(--green);color:#1a1a2e;}.btn-g{background:var(--gold);color:#1a1a2e;}.btn-w{background:var(--warn);}
+        .btn-sm{padding:3px 6px;font-size:9px;border-radius:4px;}.btn-bl{display:block;width:100%;margin-top:3px;}.btn-rw{display:flex;gap:3px;flex-wrap:wrap;margin-top:3px;}.btn-rw .btn{flex:1;min-width:40px;}
+        .bar{margin:2px 0;}.bar-l{display:flex;justify-content:space-between;font-size:9px;color:var(--text2);margin-bottom:1px;}
+        .bar-b{height:5px;background:var(--pb);border-radius:3px;overflow:hidden;}
+        .bar-f{height:100%;border-radius:3px;transition:width 0.3s;}
+        .bar-s{background:linear-gradient(90deg,var(--warn),var(--gold),var(--green));}
+        .bar-e{background:linear-gradient(90deg,var(--accent),var(--warn),var(--green));}
+        .bar-h{background:linear-gradient(90deg,var(--blue),#9b59b6,var(--accent));}
+        .bar-pf{background:linear-gradient(90deg,var(--accent),var(--warn),var(--green));}
+        .bar-goal{background:linear-gradient(90deg,var(--green),var(--gold));}
+        .mo{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.75);display:flex;justify-content:center;align-items:center;z-index:1000;padding:20px;}
+        .mod{background:var(--panel);padding:14px;border-radius:10px;border:1px solid var(--border);max-width:400px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,0.6);max-height:85vh;overflow-y:auto;}
+        .mod h3{color:var(--gold);margin-bottom:5px;font-size:14px;}
+        .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--card);color:var(--text);padding:7px 14px;border-radius:18px;font-size:11px;z-index:2000;border:1px solid var(--border);box-shadow:0 4px 20px rgba(0,0,0,0.4);animation:sd 0.3s ease;max-width:90vw;text-align:center;pointer-events:none;}
+        .toast.good{border-color:var(--green);color:var(--green);}.toast.bad{border-color:var(--accent);color:var(--accent);}.toast.info{border-color:var(--blue);color:var(--blue);}
+        @keyframes sd{from{opacity:0;transform:translateX(-50%) translateY(-20px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+        .bb{background:var(--card);padding:7px 12px;border-top:2px solid var(--border);flex-shrink:0;}
+        .bb-r{display:flex;gap:4px;}.bb-r .btn{flex:1;padding:8px;font-size:12px;}
+        .tag{display:inline-block;padding:1px 4px;border-radius:3px;font-size:8px;font-weight:bold;margin-left:2px;}
+        .tag-a{background:#ff6b6b;color:#fff;}.tag-b{background:#ffa502;color:#fff;}.tag-c{background:#7bed9f;color:#1a1a2e;}.tag-d{background:#70a1ff;color:#fff;}.tag-e{background:#a4b0be;color:#fff;}
+        .ctag{background:var(--blue);color:#fff;font-size:8px;padding:1px 3px;border-radius:3px;margin-left:2px;}
+        select{background:var(--btn);color:var(--text);border:1px solid var(--border);padding:5px 7px;border-radius:5px;font-size:11px;width:100%;outline:none;}
+        .edu-top{background:#ff6b6b;color:#fff;}.edu-985{background:#ffa502;color:#fff;}.edu-211{background:#7bed9f;color:#1a1a2e;}.edu-yb{background:#70a1ff;color:#fff;}.edu-eb{background:#5352ed;color:#fff;}.edu-zk{background:#a4b0be;color:#fff;}
+        .cc{background:var(--pb);border-radius:7px;padding:7px;margin-top:3px;border:1px solid var(--border);}
+    </style>
+</head>
+<body>
+<div class="gc" id="gc">
+    <div class="tb">
+        <div>
+            <div class="age"><span id="ad">16岁</span> <span style="font-size:10px;color:var(--text2);" id="pd">🎒 高中</span></div>
+            <div class="sub"><span id="dd">高一上</span> | 第<span id="md">1</span>月</div>
+        </div>
+        <div style="text-align:right;">
+            <div class="money" id="mny">¥0</div>
+            <div class="sub" id="sal">--</div>
+        </div>
+    </div>
+    <div class="ct" id="ca">
+        <div class="tn" id="tnav"></div>
+        <div class="tp active" id="tp-overview"></div>
+        <div class="tp" id="tp-career"></div>
+        <div class="tp" id="tp-side"></div>
+        <div class="tp" id="tp-invest"></div>
+        <div class="tp" id="tp-family"></div>
+        <div class="tp" id="tp-social"></div>
+    </div>
+    <div class="bb">
+        <div class="bar" id="goalBar" style="display:none;"><div class="bar-l"><span>🎯 目标: ¥1亿</span><span id="gp">0%</span></div><div class="bar-b"><div class="bar-f bar-goal" id="gf" style="width:0%"></div></div></div>
+        <div class="bb-r">
+            <button class="btn btn-sm btn-g" onclick="saveGame()" style="flex:0.3;font-size:9px;">💾</button>
+            <button class="btn btn-sm btn-a" onclick="loadGame()" style="flex:0.3;font-size:9px;">📂</button>
+            <button class="btn btn-p" id="btnAdv" style="flex:1.5;font-size:12px;">▶ 下个月</button>
+            <button class="btn btn-w" id="btnFY" style="flex:0.8;font-size:10px;">⏩ 半年</button>
+        </div>
+    </div>
+</div>
+<div id="mc"></div><div id="tc"></div>
+
+<script>
+// ==================== 江苏省大专数据库 ====================
+var COLLEGES=[
+    {name:'南京工业职业技术大学',city:'南京',minScore:480,type:'本科层次',tag:'a',tc:'tag-a'},
+    {name:'南京信息职业技术学院',city:'南京',minScore:450,type:'理工',tag:'b',tc:'tag-b'},
+    {name:'南京铁道职业技术学院',city:'南京',minScore:460,type:'交通',tag:'b',tc:'tag-b'},
+    {name:'南京交通职业技术学院',city:'南京',minScore:440,type:'交通',tag:'b',tc:'tag-b'},
+    {name:'南京科技职业学院',city:'南京',minScore:420,type:'理工',tag:'b',tc:'tag-b'},
+    {name:'江苏经贸职业技术学院',city:'南京',minScore:430,type:'财经',tag:'b',tc:'tag-b'},
+    {name:'江苏海事职业技术学院',city:'南京',minScore:420,type:'海事',tag:'b',tc:'tag-b'},
+    {name:'南京机电职业技术学院',city:'南京',minScore:380,type:'理工',tag:'c',tc:'tag-c'},
+    {name:'南京旅游职业学院',city:'南京',minScore:370,type:'旅游',tag:'c',tc:'tag-c'},
+    {name:'南京城市职业学院',city:'南京',minScore:360,type:'综合',tag:'c',tc:'tag-c'},
+    {name:'南京视觉艺术职业学院',city:'南京',minScore:300,type:'艺术',tag:'d',tc:'tag-d'},
+    {name:'正德职业技术学院',city:'南京',minScore:280,type:'综合',tag:'d',tc:'tag-d'},
+    {name:'钟山职业技术学院',city:'南京',minScore:270,type:'综合',tag:'d',tc:'tag-d'},
+    {name:'金肯职业技术学院',city:'南京',minScore:260,type:'理工',tag:'d',tc:'tag-d'},
+    {name:'应天职业技术学院',city:'南京',minScore:250,type:'综合',tag:'e',tc:'tag-e'},
+    {name:'江苏城市职业学院',city:'南京',minScore:395,type:'综合',tag:'c',tc:'tag-c'},
+    {name:'无锡职业技术学院',city:'无锡',minScore:470,type:'理工',tag:'a',tc:'tag-a'},
+    {name:'无锡商业职业技术学院',city:'无锡',minScore:410,type:'财经',tag:'b',tc:'tag-b'},
+    {name:'江苏信息职业技术学院',city:'无锡',minScore:400,type:'理工',tag:'b',tc:'tag-b'},
+    {name:'无锡科技职业学院',city:'无锡',minScore:390,type:'理工',tag:'c',tc:'tag-c'},
+    {name:'无锡工艺职业技术学院',city:'无锡',minScore:380,type:'艺术',tag:'c',tc:'tag-c'},
+    {name:'江阴职业技术学院',city:'无锡',minScore:350,type:'综合',tag:'c',tc:'tag-c'},
+    {name:'太湖创意职业技术学院',city:'无锡',minScore:240,type:'综合',tag:'e',tc:'tag-e'},
+    {name:'无锡南洋职业技术学院',city:'无锡',minScore:230,type:'综合',tag:'e',tc:'tag-e'},
+    {name:'江南影视艺术职业学院',city:'无锡',minScore:280,type:'艺术',tag:'d',tc:'tag-d'},
+    {name:'徐州工业职业技术学院',city:'徐州',minScore:400,type:'理工',tag:'b',tc:'tag-b'},
+    {name:'江苏建筑职业技术学院',city:'徐州',minScore:430,type:'建筑',tag:'b',tc:'tag-b'},
+    {name:'徐州生物工程职业技术学院',city:'徐州',minScore:360,type:'农林',tag:'c',tc:'tag-c'},
+    {name:'九州职业技术学院',city:'徐州',minScore:250,type:'综合',tag:'e',tc:'tag-e'},
+    {name:'徐州幼儿师范高等专科学校',city:'徐州',minScore:380,type:'师范',tag:'c',tc:'tag-c'},
+    {name:'常州信息职业技术学院',city:'常州',minScore:440,type:'理工',tag:'b',tc:'tag-b'},
+    {name:'常州机电职业技术学院',city:'常州',minScore:430,type:'理工',tag:'b',tc:'tag-b'},
+    {name:'常州工程职业技术学院',city:'常州',minScore:420,type:'理工',tag:'b',tc:'tag-b'},
+    {name:'常州工业职业技术学院',city:'常州',minScore:410,type:'理工',tag:'b',tc:'tag-b'},
+    {name:'常州纺织服装职业技术学院',city:'常州',minScore:370,type:'纺织',tag:'c',tc:'tag-c'},
+    {name:'建东职业技术学院',city:'常州',minScore:240,type:'综合',tag:'e',tc:'tag-e'},
+    {name:'江苏城乡建设职业学院',city:'常州',minScore:350,type:'建筑',tag:'c',tc:'tag-c'},
+    {name:'苏州市职业大学',city:'苏州',minScore:460,type:'综合',tag:'b',tc:'tag-b'},
+    {name:'苏州卫生职业技术学院',city:'苏州',minScore:450,type:'医药',tag:'b',tc:'tag-b'},
+    {name:'苏州经贸职业技术学院',city:'苏州',minScore:440,type:'财经',tag:'b',tc:'tag-b'},
+    {name:'苏州工业职业技术学院',city:'苏州',minScore:430,type:'理工',tag:'b',tc:'tag-b'},
+    {name:'苏州工业园区职业技术学院',city:'苏州',minScore:420,type:'理工',tag:'b',tc:'tag-b'},
+    {name:'苏州农业职业技术学院',city:'苏州',minScore:390,type:'农林',tag:'c',tc:'tag-c'},
+    {name:'苏州信息职业技术学院',city:'苏州',minScore:380,type:'理工',tag:'c',tc:'tag-c'},
+    {name:'苏州健雄职业技术学院',city:'苏州',minScore:370,type:'理工',tag:'c',tc:'tag-c'},
+    {name:'沙洲职业工学院',city:'苏州',minScore:360,type:'理工',tag:'c',tc:'tag-c'},
+    {name:'硅湖职业技术学院',city:'苏州',minScore:250,type:'综合',tag:'e',tc:'tag-e'},
+    {name:'苏州百年职业学院',city:'苏州',minScore:260,type:'综合',tag:'d',tc:'tag-d'},
+    {name:'昆山登云科技职业学院',city:'苏州',minScore:240,type:'理工',tag:'e',tc:'tag-e'},
+    {name:'苏州工艺美术职业技术学院',city:'苏州',minScore:400,type:'艺术',tag:'b',tc:'tag-b'},
+    {name:'苏州工业园区服务外包职业学院',city:'苏州',minScore:375,type:'综合',tag:'c',tc:'tag-c'},
+    {name:'南通职业大学',city:'南通',minScore:410,type:'综合',tag:'b',tc:'tag-b'},
+    {name:'江苏工程职业技术学院',city:'南通',minScore:420,type:'理工',tag:'b',tc:'tag-b'},
+    {name:'南通科技职业学院',city:'南通',minScore:380,type:'农林',tag:'c',tc:'tag-c'},
+    {name:'南通航运职业技术学院',city:'南通',minScore:390,type:'交通',tag:'c',tc:'tag-c'},
+    {name:'江苏商贸职业学院',city:'南通',minScore:360,type:'财经',tag:'c',tc:'tag-c'},
+    {name:'南通师范高等专科学校',city:'南通',minScore:400,type:'师范',tag:'b',tc:'tag-b'},
+    {name:'连云港职业技术学院',city:'连云港',minScore:370,type:'综合',tag:'c',tc:'tag-c'},
+    {name:'连云港师范高等专科学校',city:'连云港',minScore:390,type:'师范',tag:'c',tc:'tag-c'},
+    {name:'江苏财会职业学院',city:'连云港',minScore:350,type:'财经',tag:'c',tc:'tag-c'},
+    {name:'江苏电子信息职业学院',city:'淮安',minScore:380,type:'理工',tag:'c',tc:'tag-c'},
+    {name:'江苏食品药品职业技术学院',city:'淮安',minScore:370,type:'医药',tag:'c',tc:'tag-c'},
+    {name:'江苏财经职业技术学院',city:'淮安',minScore:360,type:'财经',tag:'c',tc:'tag-c'},
+    {name:'炎黄职业技术学院',city:'淮安',minScore:230,type:'综合',tag:'e',tc:'tag-e'},
+    {name:'江苏护理职业学院',city:'淮安',minScore:375,type:'医药',tag:'c',tc:'tag-c'},
+    {name:'盐城工业职业技术学院',city:'盐城',minScore:370,type:'理工',tag:'c',tc:'tag-c'},
+    {name:'江苏医药职业学院',city:'盐城',minScore:420,type:'医药',tag:'b',tc:'tag-b'},
+    {name:'盐城幼儿师范高等专科学校',city:'盐城',minScore:360,type:'师范',tag:'c',tc:'tag-c'},
+    {name:'明达职业技术学院',city:'盐城',minScore:220,type:'综合',tag:'e',tc:'tag-e'},
+    {name:'扬州工业职业技术学院',city:'扬州',minScore:400,type:'理工',tag:'b',tc:'tag-b'},
+    {name:'扬州市职业大学',city:'扬州',minScore:420,type:'综合',tag:'b',tc:'tag-b'},
+    {name:'扬州环境资源职业技术学院',city:'扬州',minScore:360,type:'农林',tag:'c',tc:'tag-c'},
+    {name:'江海职业技术学院',city:'扬州',minScore:240,type:'综合',tag:'e',tc:'tag-e'},
+    {name:'扬州中瑞酒店职业学院',city:'扬州',minScore:260,type:'旅游',tag:'d',tc:'tag-d'},
+    {name:'江苏旅游职业学院',city:'扬州',minScore:370,type:'旅游',tag:'c',tc:'tag-c'},
+    {name:'镇江市高等专科学校',city:'镇江',minScore:380,type:'综合',tag:'c',tc:'tag-c'},
+    {name:'江苏农林职业技术学院',city:'镇江',minScore:390,type:'农林',tag:'c',tc:'tag-c'},
+    {name:'江苏航空职业技术学院',city:'镇江',minScore:370,type:'交通',tag:'c',tc:'tag-c'},
+    {name:'金山职业技术学院',city:'镇江',minScore:230,type:'综合',tag:'e',tc:'tag-e'},
+    {name:'泰州职业技术学院',city:'泰州',minScore:380,type:'综合',tag:'c',tc:'tag-c'},
+    {name:'江苏农牧科技职业学院',city:'泰州',minScore:370,type:'农林',tag:'c',tc:'tag-c'},
+    {name:'宿迁职业技术学院',city:'宿迁',minScore:340,type:'综合',tag:'c',tc:'tag-c'},
+    {name:'宿迁泽达职业技术学院',city:'宿迁',minScore:220,type:'综合',tag:'e',tc:'tag-e'},
+];
+COLLEGES.sort(function(a,b){return b.minScore-a.minScore;});
+
+// ==================== 专业映射 ====================
+var MAJORS={
+    '计算机应用技术':{desc:'编程、网络、数据库',ind:'tech',careers:['初级程序员','前端开发','IT技术支持'],sal:5000},
+    '软件技术':{desc:'软件开发、测试',ind:'tech',careers:['初级开发工程师','测试员','产品助理'],sal:5500},
+    '电子商务':{desc:'电商运营、直播',ind:'tech',careers:['电商助理','直播运营','网店客服'],sal:4000},
+    '大数据与会计':{desc:'做账、报税、审计',ind:'finance',careers:['出纳','会计助理','审计助理'],sal:3800},
+    '护理':{desc:'临床护理',ind:'medical',careers:['实习护士','社区护士','护理员'],sal:4500},
+    '药学':{desc:'药房、药品销售',ind:'medical',careers:['药房助理','医药代表','质检员'],sal:4200},
+    '机电一体化':{desc:'机械+电气维修',ind:'manufacture',careers:['维修技工','设备技术员','生产线组长'],sal:4800},
+    '汽车检测与维修':{desc:'汽车维修保养',ind:'manufacture',careers:['汽修学徒','4S店技师','汽车销售'],sal:4200},
+    '建筑工程技术':{desc:'工地管理测量',ind:'manufacture',careers:['施工员','测量员','安全员'],sal:5000},
+    '旅游管理':{desc:'导游、旅行社',ind:'civil',careers:['导游','旅行社计调','景区管理员'],sal:3500},
+    '酒店管理':{desc:'前厅客房餐饮',ind:'civil',careers:['酒店前台','客房主管','餐饮领班'],sal:3500},
+    '学前教育':{desc:'幼儿园教学',ind:'civil',careers:['幼儿园老师','早教老师','保育员'],sal:3500},
+    '现代物流管理':{desc:'仓储配送',ind:'finance',careers:['物流专员','仓储管理员','快递站长'],sal:4200},
+    '市场营销':{desc:'销售推广策划',ind:'finance',careers:['销售代表','市场专员','房产中介'],sal:3800},
+    '数控技术':{desc:'数控机床编程',ind:'manufacture',careers:['数控操作员','CNC学徒','模具设计助理'],sal:4800},
+    '电气自动化':{desc:'PLC、自动化',ind:'manufacture',careers:['电气技术员','PLC调试员','自动化助理'],sal:5000},
+    '服装设计与工艺':{desc:'设计打版制作',ind:'civil',careers:['服装设计助理','打版师','质检'],sal:3800},
+    '环境艺术设计':{desc:'室内园林设计',ind:'tech',careers:['室内设计助理','景观设计员','装修监理'],sal:4000},
+    '烹饪工艺与营养':{desc:'中餐西餐面点',ind:'civil',careers:['实习厨师','面点师','餐饮主管'],sal:4200},
+    '畜牧兽医':{desc:'养殖动物防治',ind:'medical',careers:['兽医助理','养殖技术员','宠物医生'],sal:4000},
+    '工业机器人技术':{desc:'机器人操作维护',ind:'manufacture',careers:['机器人调试员','自动化技工','售后工程师'],sal:5200},
+};
+
+// ==================== 一亿小目标数据 ====================
+var IND={
+    tech:{name:'💻 互联网/IT',base:80000,grow:1.18,desc:'高薪高成长'},
+    finance:{name:'🏦 金融/商业',base:70000,grow:1.10,desc:'稳定有上升'},
+    manufacture:{name:'🏭 制造业/工程',base:60000,grow:1.08,desc:'踏实稳定'},
+    civil:{name:'🏛️ 公务员/服务业',base:50000,grow:1.05,desc:'铁饭碗福利好'},
+    medical:{name:'⚕️ 医疗/医药',base:65000,grow:1.10,desc:'越老越吃香'},
+};
+var JT=['初级职员','高级专员','主管','副经理','经理','高级经理','总监','高级总监','副总裁','总裁'];
+var PM=[0,12,18,24,24,30,30,36,36,48]; // 晋升需月数
+var PP=[0,40,45,50,55,60,65,70,75,80]; // 晋升需绩效
+
+// ==================== 游戏状态 ====================
+var G={
+    tm:0,phase:'hs',money:0, // tm=从16岁起总月数
+    // 高中
+    score:280,energy:80,happy:50,addict:0,curAct:'study',
+    // 大专
+    college:null,major:null,colM:0,gpa:0,colAct:'study',
+    // 工作(一亿小目标)
+    ind:'tech',asal:0,jt:'初级职员',jl:1,mal:0,perf:50,twm:0,
+    married:false,spSal:0,children:[],
+    inv:{stocks:0,fund:0,house:0,hl:0,sav:0,crypto:0},
+    exp:30000,retired:false,pension:0,
+    sh:{writing:{act:false,val:0,inc:0},ecommerce:{act:false,val:0,inc:0},freelance:{act:false,val:0,inc:0}},
+    lux:[],veh:[],travel:0,roy:0,rep:10,
+    over:false,goal:false,
+};
+function age(){return 16+Math.floor(G.tm/12);}
+function moY(){return (G.tm%12)+1;}
+function yr(){return Math.floor(G.tm/12)+1;}
+function sem(){
+    var m=moY();
+    if(m>=9&&m<=12)return '上学期';if(m>=1&&m<=2)return '寒假';if(m>=3&&m<=6)return '下学期';return '暑假';
+}
+function sy(){
+    var a=age();
+    if(G.phase==='hs'){if(a===16)return'高一';if(a===17)return'高二';return'高三(备考)';}
+    if(G.phase==='col'){var y=Math.floor(G.colM/12)+1;return'大专'+(y===1?'一':y===2?'二':'三');}
+    return'';
+}
+
+// ==================== 工具 ====================
+function fmt(n){if(Math.abs(n)>=1e8)return'¥'+(n/1e8).toFixed(2)+'亿';if(Math.abs(n)>=1e4)return'¥'+(n/1e4).toFixed(1)+'万';return'¥'+Math.round(n).toLocaleString('zh-CN');}
+function toast(m,t){
+    var c=document.getElementById('tc'),d=document.createElement('div');
+    d.className='toast '+(t||'');d.textContent=m;c.appendChild(d);
+    setTimeout(function(){d.style.opacity='0';d.style.transition='opacity 0.4s';setTimeout(function(){d.remove();},400);},2000);
+}
+function mod(title,content,buttons){
+    var c=document.getElementById('mc'),o=document.createElement('div');o.className='mo';
+    o.innerHTML='<div class="mod"><h3>'+title+'</h3><div style="margin:5px 0;line-height:1.6;font-size:11px;">'+content+'</div><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;">'+buttons.map(function(b,i){return'<button class="btn '+(b.cls||'btn-a')+'" data-idx="'+i+'" style="flex:1;min-width:45px;">'+b.text+'</button>';}).join('')+'</div></div>';
+    c.appendChild(o);
+    o.querySelectorAll('.btn').forEach(function(b){b.addEventListener('click',function(e){var i=parseInt(e.target.dataset.idx);if(buttons[i]&&buttons[i].cb)buttons[i].cb();o.remove();});});
+    o.addEventListener('click',function(e){if(e.target===o)o.remove();});
+    return o;
+}
+function sv(){try{localStorage.setItem('jsdx2',JSON.stringify(G));}catch(e){}}
+function saveGame(){try{localStorage.setItem('jsdx2',JSON.stringify(G));toast('💾 存档成功','good');}catch(e){toast('失败','bad');}}
+function loadGame(){
+    try{var r=localStorage.getItem('jsdx2');if(!r){toast('无存档','bad');return;}G=JSON.parse(r);
+    if(!G.curAct)G.curAct='study';if(!G.colAct)G.colAct='study';
+    window._os=false;updateUI();toast('📂 读档成功','good');}catch(e){toast('失败','bad');}
+}
+
+// ==================== 高中操作 ====================
+function study(){
+    if(G.phase!=='hs')return;if(G.energy<5){toast('太累了！请休息恢复精力','bad');return;}
+    G.energy-=6+Math.floor(Math.random()*8); // 6~13
+    G.happy-=1+Math.floor(Math.random()*4);
+    var g=15+Math.floor(Math.random()*18); // 15~32分
+    // 手机成瘾拖累学习效率
+    if(G.addict>30)g=Math.round(g*(1-G.addict/250));
+    if(G.addict>70)g=Math.round(g*0.4);
+    G.score=Math.min(750,G.score+g);G.addict=Math.max(0,G.addict-1);
+    G.happy=Math.max(0,G.happy);G.energy=Math.max(0,G.energy);
+    var eff=G.addict>50?' ⚠成瘾拖累！':'';
+    toast('📚 学习！成绩+'+g+' ('+G.score+'/750)'+eff,'good');
+}
+function playPhone(){
+    if(G.phase!=='hs')return;
+    if(Math.random()<0.3){
+        G.score=Math.max(0,G.score-Math.round(5+Math.random()*10));G.happy-=15;
+        G.addict=Math.max(0,G.addict-15);toast('😱 被爸妈发现了！手机被没收','bad');
+    }else{
+        var hg=8+Math.floor(Math.random()*12);
+        G.happy=Math.min(100,G.happy+hg);G.addict=Math.min(100,G.addict+3+Math.floor(Math.random()*8));
+        G.energy-=5;
+        var gs=['刷抖音','打王者','看网文','刷B站','聊QQ','逛淘宝','看小红书','玩原神'];
+        toast('📱 凌晨4点偷偷'+gs[Math.floor(Math.random()*gs.length)]+'... 快乐+'+hg+(G.addict>50?' 📵成瘾↑':''),'info');
+    }
+}
+function rest(){if(G.phase!=='hs')return;G.energy=Math.min(100,G.energy+35+Math.floor(Math.random()*20));G.happy=Math.min(100,G.happy+8);toast('😴 好好休息，精力大幅恢复','info');}
+
+// ==================== 单招考试 ====================
+function exam(){
+    if(G.phase!=='hs')return;if(age()<18){toast('需年满18岁','bad');return;}
+    var luck=Math.round((Math.random()-0.5)*60);
+    var fs=Math.min(750,Math.max(0,G.score+luck));
+    var av=COLLEGES.filter(function(c){return fs>=c.minScore;});
+    if(av.length===0){av=[COLLEGES[COLLEGES.length-1]];fs=av[0].minScore;}
+    var best=av[0];G.score=fs;G.college=best;G.phase='col';G.colM=0;G.gpa=0;G.tm++;
+    toast('📝 单招:'+fs+'分 → '+best.name,'good');showMajorSelect();
+}
+function showMajorSelect(){
+    var mk=Object.keys(MAJORS),c='<p>🏫 <b>'+G.college.name+'</b> <span class="ctag">'+G.college.city+'</span></p><p class="dim">请选择专业（决定未来职业方向）：</p>';
+    for(var i=0;i<mk.length;i++){var m=MAJORS[mk[i]];c+='<button class="btn btn-a btn-bl mj-opt" data-mj="'+mk[i]+'" style="margin:1px;text-align:left;">📖 <b>'+mk[i]+'</b> <small style="color:var(--text2);">'+m.desc+' | 起薪~'+fmt(m.sal)+'/月</small></button>';}
+    mod('🎓 选择专业',c,[]);
+    setTimeout(function(){
+        var o=document.querySelector('#mc .mo:last-child');
+        if(o)o.querySelectorAll('.mj-opt').forEach(function(b){b.addEventListener('click',function(){
+            G.major=b.dataset.mj;G.gpa=2.0+Math.random()*1.5;toast('✅ 选择: '+G.major,'good');o.remove();updateUI();
+        });});
+    },100);
+}
+
+// ==================== 大专 ====================
+function colStudy(){
+    if(G.phase!=='col')return;G.colM++;G.tm++;
+    G.gpa=Math.min(4.0,G.gpa+(0.05+Math.random()*0.15));
+    if(G.colM>=36)graduate();else toast('📚 学习，GPA:'+G.gpa.toFixed(2),'good');
+}
+function colSocial(){if(G.phase!=='col')return;G.colM++;G.tm++;if(G.colM>=36)graduate();else toast('🎉 社团活动','info');}
+function colWork(){if(G.phase!=='col')return;G.colM++;G.tm++;G.money+=1000+Math.floor(Math.random()*2000);if(G.colM>=36)graduate();else toast('💼 兼职赚钱','good');}
+
+function graduate(){
+    if(G.phase!=='col')return;
+    G.phase='work';
+    var m=MAJORS[G.major];if(!m){toast('专业数据错误','bad');G.phase='col';return;}
+    G.ind=m.ind;
+    G.jl=G.gpa>=3.5?3:G.gpa>=2.5?2:1;
+    G.jt=JT[G.jl-1];
+    var ind=IND[G.ind];
+    G.asal=Math.round(ind.base*Math.pow(ind.grow,G.jl-1)*(0.9+Math.random()*0.2));
+    G.mal=0;G.perf=50;G.twm=0;
+    // 重建工作阶段DOM（因为renderCol用innerHTML覆盖了标签面板）
+    rebuildWorkDOM();
+    // 显示目标进度条和标签导航
+    document.getElementById('goalBar').style.display='block';
+    document.getElementById('tnav').style.display='flex';
+    // 初始化标签系统
+    initTabs();
+    switchTab('overview');
+    mod('🎓 大专毕业！','<p>🏫 '+G.college.name+'</p><p>📖 '+G.major+' | GPA: '+G.gpa.toFixed(2)+'</p><p>💼 入职: <b>'+G.jt+'</b> ('+IND[G.ind].name+')</p><p>💰 年薪: <b>'+fmt(G.asal)+'</b></p><p style="color:var(--gold);">🎯 目标: 赚到 <b>¥1亿</b>！</p>',
+    [{text:'🚀 开始打拼！',cls:'btn-p',cb:function(){updateUI();}}]);
+    updateUI();
+}
+
+// 重建工作阶段的标签面板DOM
+function rebuildWorkDOM(){
+    var ca=document.getElementById('ca');
+    ca.innerHTML=
+    '<div class="tn" id="tnav"></div>'+
+    '<div class="tp active" id="tp-overview"></div>'+
+    '<div class="tp" id="tp-career"></div>'+
+    '<div class="tp" id="tp-side"></div>'+
+    '<div class="tp" id="tp-invest"></div>'+
+    '<div class="tp" id="tp-family"></div>'+
+    '<div class="tp" id="tp-social"></div>';
+}
+
+// ==================== 一亿小目标：月度推进 ====================
+function workTick(){
+    if(G.phase!=='work')return;
+    G.twm++;G.mal++;
+    var a=age(),ind=IND[G.ind];
+    var mexp=calcMExp();
+
+    // 退休
+    if(a>=60&&!G.retired){G.retired=true;G.pension=Math.round(G.asal*0.6);G.asal=0;toast('🏖️ 退休！','info');}
+
+    // 晋升
+    if(!G.retired&&G.jl<10){
+        if(G.mal>=PM[G.jl]&&G.perf>=PP[G.jl]){
+            if(Math.random()<0.3+(G.perf-PP[G.jl])/100*0.7){
+                G.jl++;G.jt=JT[Math.min(G.jl-1,JT.length-1)];G.mal=0;
+                G.asal=Math.round(ind.base*Math.pow(ind.grow,G.jl-1)*(0.9+Math.random()*0.2));
+                toast('🎉 晋升 '+G.jt+'！年薪'+fmt(G.asal),'good');
+            }
+        }
+        if(G.tm%12===0&&G.mal>=12)G.asal+=Math.round(G.asal*(0.03+Math.random()*0.08));
+    }
+
+    // 月度收入
+    var mInc=Math.round((G.asal+G.pension)/12);
+    if(G.married)mInc+=Math.round(G.spSal/12);
+    var sk=['writing','ecommerce','freelance'];
+    for(var i=0;i<sk.length;i++){var sh=G.sh[sk[i]];if(sh.act&&sh.val>0){sh.inc=Math.round(sh.val*(0.1+Math.random()*0.2));mInc+=Math.round(sh.inc/12);}}
+    mInc+=Math.round(G.roy/12);
+    for(var j=0;j<G.children.length;j++){if(G.children[j].stage==='graduated'&&G.children[j].ainc>0)mInc+=Math.round(G.children[j].ainc*0.15/12);}
+    G.money+=mInc;G.money-=mexp;
+
+    // 投资
+    var inv=G.inv;
+    if(inv.stocks>0){inv.stocks=Math.round(Math.max(0,inv.stocks*(1+(Math.random()-0.48)*0.12)));}
+    if(inv.fund>0){inv.fund=Math.round(Math.max(0,inv.fund*(1+(Math.random()-0.48)*0.06)));}
+    if(inv.crypto>0){inv.crypto=Math.round(Math.max(0,inv.crypto*(1+(Math.random()-0.47)*0.20)));}
+    if(inv.sav>0){inv.sav=Math.round(inv.sav*(1+0.02/12));}
+    if(inv.house>0){inv.house=Math.round(Math.max(0,inv.house*(1+(Math.random()-0.48)*0.03)));}
+    if(inv.hl>0){var p=Math.min(inv.hl,2500);inv.hl-=p;G.money-=p;}
+
+    // 绩效衰减
+    if(G.tm%3===0&&G.perf>30)G.perf=Math.max(10,G.perf-1);
+    // 配偶涨薪
+    if(G.married&&G.spSal>0&&G.tm%12===0)G.spSal=Math.round(G.spSal*(1+Math.random()*0.06));
+    // 子女
+    for(var ci=0;ci<G.children.length;ci++){updateChild(G.children[ci]);}
+
+    // 随机事件
+    if(Math.random()<0.025){
+        var evs=[{m:'💊 生病',c:Math.round(500+Math.random()*3000),t:'bad'},{m:'🎁 随礼',c:Math.round(300+Math.random()*1500),t:'bad'},{m:'🔧 维修',c:Math.round(200+Math.random()*1000),t:'bad'},{m:'🎉 中奖！',c:-Math.round(100+Math.random()*2000),t:'good'},{m:'💰 奖金',c:-Math.round(500+Math.random()*5000),t:'good'}];
+        var ev=evs[Math.floor(Math.random()*evs.length)];G.money-=ev.c;toast(ev.m+' '+fmt(Math.abs(ev.c)),ev.t);
+    }
+
+    // 目标
+    if(G.money>=1e8&&!G.goal){G.goal=true;G.over=true;}
+    if(G.money<-500000&&!G.over)G.over=true;
+    if(a>=80&&!G.over)G.over=true;
+
+    if(G.tm%12===0&&G.tm>0)showYS();
+    sv();updateUI();
+}
+
+function calcMExp(){
+    var b=25000,a=age();
+    if(a>30)b+=8000;if(a>40)b+=10000;if(G.married)b+=20000;
+    b+=G.children.length*15000;if(G.inv.hl>0)b+=30000;
+    b+=G.veh.length*15000;b+=G.lux.length*5000;
+    return Math.round(b/12);
+}
+
+function showYS(){
+    var a=age();
+    mod('📊 年度总结',
+        '<p>📅 '+a+'岁 | 工作第'+(a-21)+'年</p><p>💰 资产: <b>'+fmt(G.money)+'</b></p><p>💼 '+G.jt+' Lv.'+G.jl+' | 年薪'+fmt(G.asal+G.pension)+'</p><p>📊 绩效:'+G.perf+'/100 | 本级:'+G.mal+'月</p>'+
+        (G.jl<10?'<p class="dim">晋升需≥'+PM[G.jl]+'月 & 绩效≥'+PP[G.jl]+'</p>':'<p>已到最高职级</p>'),
+        G.over?[{text:'查看结果',cls:'btn-p',cb:function(){showEnd();}},{text:'继续',cls:'btn-a',cb:function(){}}]:[{text:'继续',cls:'btn-p',cb:function(){}}]);
+}
+function showEnd(){
+    var a=age();
+    mod('📊 人生回顾','<p>年龄:'+a+'岁</p><p>学历:'+G.college.name+' · '+G.major+'</p><p>职业:'+(G.jt||'无')+'</p><p>资产:'+fmt(G.money)+'</p><p>'+(G.goal?'🎉 达成一亿小目标！🏆':'')+'</p>',
+    [{text:'🔄 重新开始',cls:'btn-p',cb:function(){location.reload();}},{text:'继续',cls:'btn-a',cb:function(){}}]);
+}
+
+// ==================== 子女系统(简化) ====================
+function createChild(nm,bm){
+    return{name:nm,birthM:bm,int:50+Math.floor(Math.random()*30),eduInv:0,stage:'infant',gkScore:null,uni:null,major:null,gpa:0,deg:null,ainc:0,totRet:0};
+}
+function childAge(c){return Math.floor((G.tm-c.birthM)/12);}
+function updateChild(c){
+    if(c.stage==='graduated')return;
+    var ca=childAge(c);
+    if(ca<7)c.stage='infant';else if(ca<13)c.stage='primary';else if(ca<16)c.stage='middle';else if(ca<18)c.stage='high';else if(ca>=18&&!c.gkScore){c.gkScore=Math.round(250+c.int*4+c.eduInv/5000+Math.random()*60);c.uni='大专';c.stage='undergrad';setTimeout(function(){c.stage='graduated';c.ainc=Math.round(4000+c.int*30+c.eduInv/50);},36);}
+}
+
+// ==================== 工作后操作 ====================
+function workHard(){
+    if(G.phase!=='work'||G.retired)return;
+    var cost=2000+Math.floor(Math.random()*5000);
+    if(G.money<cost){toast('需要'+fmt(cost),'bad');return;}
+    G.money-=cost;G.perf=Math.min(100,G.perf+8+Math.floor(Math.random()*13));G.mal+=Math.floor(Math.random()*3);
+    toast('💪 努力！绩效+ ('+G.perf+'/100)','good');updateUI();
+}
+function jobHop(){
+    if(G.phase!=='work'||G.retired)return;
+    if(G.mal<12){toast('需≥1年','bad');return;}if(G.rep<15){toast('人脉不足','bad');return;}
+    G.rep=Math.max(0,G.rep-3);var r=Math.random();
+    if(r<0.55){G.jl=Math.min(10,G.jl+1+Math.floor(Math.random()*2));toast('🚀 跳槽升职！','good');}
+    else if(r<0.85)toast('🔄 平调','info');
+    else{G.jl=Math.max(1,G.jl-1);toast('📉 踩坑降职','bad');}
+    G.mal=0;G.jt=JT[Math.min(G.jl-1,JT.length-1)];
+    G.asal=Math.round(IND[G.ind].base*Math.pow(IND[G.ind].grow,G.jl-1)*(0.9+Math.random()*0.2));updateUI();
+}
+function biz(){
+    if(G.phase!=='work'||G.retired)return;
+    if(G.jl<3){toast('需≥Lv.3','bad');return;}if(G.twm<60){toast('工龄<5年','bad');return;}
+    var cost=50000+Math.floor(Math.random()*150000);
+    mod('🚀 创业','<p>资金: '+fmt(cost)+'</p><p>成功率受职级+人脉影响</p>',
+    [{text:'确认',cls:'btn-g',cb:function(){
+        if(G.money<cost){toast('钱不够','bad');return;}G.money-=cost;
+        var sr=Math.min(0.75,0.3+G.jl*0.03+G.rep/200);
+        if(Math.random()<sr){var rw=Math.round(cost*(2+Math.random()*8));G.money+=rw;toast('🎉 成功！回报'+fmt(rw),'good');G.rep=Math.min(100,G.rep+10);}
+        else if(Math.random()<0.5){G.money+=Math.round(cost*0.7);toast('⚠ 部分回本','info');}
+        else{toast('💸 失败','bad');G.rep=Math.max(0,G.rep-5);}updateUI();
+    }},{text:'取消',cls:'btn-a',cb:function(){}}]);
+}
+// 副业
+var SC={writing:10000,ecommerce:30000,freelance:5000};
+function sSide(k){if(G.sh[k].act)return;if(G.money<SC[k]){toast('需'+fmt(SC[k]),'bad');return;}G.money-=SC[k];G.sh[k].act=true;G.sh[k].val=SC[k];toast('副业启动','good');updateUI();}
+function uSide(k){var s=G.sh[k];if(!s.act)return;var c=Math.round(s.val*0.8);if(G.money<c){toast('需'+fmt(c),'bad');return;}G.money-=c;s.val=Math.round(s.val*(1.2+Math.random()*0.3));toast('升级，估值'+fmt(s.val),'good');updateUI();}
+function patent(){if(G.money<50000){toast('需¥5万','bad');return;}G.money-=50000;var r=10000+Math.floor(Math.random()*20000);G.roy+=r;toast('专利！被动收入+'+fmt(r)+'/年','good');updateUI();}
+// 投资
+function invTrade(t){
+    if(t==='sav'){
+        mod('💰 储蓄','<p>余额:'+fmt(G.inv.sav)+'</p><input id="ta" type="number" placeholder="正存/负取">',[{text:'确认',cls:'btn-p',cb:function(){
+            var a=parseInt(document.getElementById('ta').value)||0;if(a>0&&G.money>=a){G.money-=a;G.inv.sav+=a;toast('存入'+fmt(a),'good');}else if(a<0){var w=Math.min(-a,G.inv.sav);G.inv.sav-=w;G.money+=w;toast('取出'+fmt(w),'info');}updateUI();
+        }}]);
+    }else if(t==='house'){
+        mod('🏠 购房','<p>全款¥50万 | 首付¥20万(贷¥30万)</p>',[{text:'全款',cls:'btn-s',cb:function(){if(G.money>=500000){G.money-=500000;G.inv.house+=500000;toast('购房成功','good');}else toast('钱不够','bad');updateUI();}},{text:'贷款',cls:'btn-w',cb:function(){if(G.money>=200000){G.money-=200000;G.inv.house+=500000;G.inv.hl+=300000;toast('贷款购房','info');}else toast('首付不够','bad');updateUI();}}]);
+    }else{
+        var nm={stocks:'📊 股票',fund:'📉 基金',crypto:'🪙 虚拟币'};
+        mod('📈 '+nm[t],'<p>持有:'+fmt(G.inv[t])+'</p><input id="ta" type="number" placeholder="买入金额">',[{text:'买入',cls:'btn-s',cb:function(){var a=parseInt(document.getElementById('ta').value)||0;if(a>0&&G.money>=a){G.money-=a;G.inv[t]+=a;toast('买入'+fmt(a),'good');}updateUI();}},{text:'卖出全部',cls:'btn-w',cb:function(){G.money+=G.inv[t];toast('卖出'+fmt(G.inv[t]),'info');G.inv[t]=0;updateUI();}}]);
+    }
+}
+// 家庭
+function marry(){if(G.married)return;if(age()<22){toast('≥22岁','bad');return;}var c=30000+Math.floor(Math.random()*20000);if(G.money<c){toast('需'+fmt(c),'bad');return;}G.money-=c;G.married=true;G.spSal=36000+Math.floor(Math.random()*60000);toast('💍 结婚！配偶年薪'+fmt(G.spSal),'good');updateUI();}
+function haveChild(){if(!G.married)return;if(G.children.length>=2)return;var c=15000+Math.floor(Math.random()*15000);if(G.money<c){toast('需'+fmt(c),'bad');return;}G.money-=c;var ns=['小明','小红','小刚','小丽'];G.children.push(createChild(ns[G.children.length],G.tm));toast('👶 宝宝出生','good');updateUI();}
+function eduChild(ci){var c=G.children[ci];if(!c||c.stage==='graduated')return;if(G.money<10000){toast('需¥1万','bad');return;}G.money-=10000;c.eduInv+=10000;c.int+=2+Math.floor(Math.random()*4);toast('📚 智力+ ('+c.int+')','good');updateUI();}
+// 社交
+function socAct(){var c=5000+Math.floor(Math.random()*15000);if(G.money<c){toast('需'+fmt(c),'bad');return;}G.money-=c;G.rep=Math.min(100,G.rep+5+Math.floor(Math.random()*11));toast('🤝 人脉+','good');updateUI();}
+function mentor(){if(G.rep<50)return;if(G.money<20000)return;G.money-=20000;G.rep=Math.min(100,G.rep+5);G.asal=Math.round(G.asal*1.5);toast('👨‍🏫 导师！年薪涨50%','good');updateUI();}
+function club(){if(G.rep<70)return;if(G.money<50000)return;G.money-=50000;G.rep=Math.min(100,G.rep+10);if(G.inv.stocks>0)G.inv.stocks+=Math.round(G.inv.stocks*0.2);toast('🏛️ 高端俱乐部！','good');updateUI();}
+// 消费
+function buyLux(){if(G.money<20000)return;G.money-=20000;G.lux.push({});toast('👔 奢侈品','good');updateUI();}
+function buyCar(){if(G.money<100000)return;G.money-=100000;G.veh.push({});toast('🚗 买车','good');updateUI();}
+function buyTrav(){if(G.money<10000)return;G.money-=10000;G.travel++;toast('✈️ 旅游','good');updateUI();}
+function retire(){if(age()<60)return;if(G.retired)return;G.retired=true;G.pension=Math.round(G.asal*0.6);G.asal=0;toast('🏖️ 退休','good');updateUI();}
+
+// ==================== 核心推进 ====================
+function advance(){
+    if(G.over)return;
+
+    // 高中: 执行当前选中的行动
+    if(G.phase==='hs'){
+        if(G.curAct==='study')study();
+        else if(G.curAct==='phone')playPhone();
+        else if(G.curAct==='rest')rest();
+        G.tm++;
+        G.energy=Math.min(100,G.energy+8);
+        G.happy=Math.max(0,G.happy-1);
+        if(G.tm%3===0&&age()>=18)toast('⚠ 已满18岁，可以参加单招考试了！','info');
+    }
+    // 大专: 执行当前选中的行动
+    else if(G.phase==='col'){
+        if(G.colAct==='study')colStudy();
+        else if(G.colAct==='social')colSocial();
+        else if(G.colAct==='work')colWork();
+    }
+    // 工作
+    else if(G.phase==='work'){
+        G.tm++;
+        workTick();
+    }
+
+    if(G.tm%6===0)sv();
+    if(age()>=80&&!G.over&&G.phase==='work'){G.over=true;showEnd();}
+    updateUI();
+}
+function fastFwd(n){for(var i=0;i<n;i++){if(G.over)break;advance();}}
+
+// ==================== UI ====================
+function switchTab(tn){
+    var ps=document.querySelectorAll('.tp');for(var i=0;i<ps.length;i++)ps[i].classList.remove('active');
+    var bs=document.querySelectorAll('.tn button');for(var j=0;j<bs.length;j++)bs[j].classList.remove('active');
+    var p=document.getElementById('tp-'+tn);if(p)p.classList.add('active');
+    var b=document.querySelector('.tn button[data-tab="'+tn+'"]');if(b)b.classList.add('active');
+    if(G.phase==='work')render(tn);
+}
+function render(tn){
+    var p=document.getElementById('tp-'+tn);if(!p)return;
+    switch(tn){case'overview':rOv(p);break;case'career':rCa(p);break;case'side':rSi(p);break;case'invest':rIv(p);break;case'family':rFa(p);break;case'social':rSo(p);break;}
+}
+function rOv(p){
+    var a=age(),ind=IND[G.ind],si=0;
+    var ks=['writing','ecommerce','freelance'];for(var i=0;i<ks.length;i++)if(G.sh[ks[i]].act)si+=G.sh[ks[i]].inc;
+    var cr=0;for(var j=0;j<G.children.length;j++)if(G.children[j].stage==='graduated')cr+=Math.round(G.children[j].ainc*0.15);
+    var tInc=G.asal+G.pension+(G.married?G.spSal:0)+si+G.roy+cr;
+    var invT=G.inv.stocks+G.inv.fund+G.inv.house+G.inv.sav+G.inv.crypto;
+    p.innerHTML=
+    '<div class="card"><h3>📊 概况 ('+a+'岁)</h3>'+
+    '<div class="sr"><span class="l">🏫 学历</span><span class="v">'+G.college.name+' · '+G.major+'</span></div>'+
+    '<div class="sr"><span class="l">总资产</span><span class="v" style="color:'+(G.money>=0?'var(--green)':'var(--accent)')+'">'+fmt(G.money)+'</span></div>'+
+    '<div class="sr"><span class="l">年薪</span><span class="v">'+fmt(G.asal+G.pension)+'</span></div>'+
+    '<div class="sr"><span class="l">月收入</span><span class="v">'+fmt(Math.round(tInc/12))+'</span></div>'+
+    '<div class="sr"><span class="l">月支出</span><span class="v" style="color:var(--accent)">'+fmt(calcMExp())+'</span></div>'+
+    '<div class="sr"><span class="l">行业</span><span class="v">'+ind.name+'</span></div>'+
+    '<div class="sr"><span class="l">职位</span><span class="v">'+G.jt+' Lv.'+G.jl+'</span></div>'+
+    '<div class="sr"><span class="l">绩效</span><span class="v" style="color:'+(G.perf>=70?'var(--green)':G.perf>=40?'var(--warn)':'var(--accent)')+'">'+G.perf+'/100</span></div>'+
+    '<div class="bar"><div class="bar-b"><div class="bar-f bar-pf" style="width:'+G.perf+'%"></div></div></div>'+
+    '<div class="sr"><span class="l">人脉</span><span class="v">'+G.rep+'/100</span></div>'+
+    '<div class="sr"><span class="l">婚姻</span><span class="v">'+(G.married?'已婚💑':'单身')+'</span></div>'+
+    '<div class="sr"><span class="l">子女</span><span class="v">'+G.children.length+'个</span></div>'+
+    '</div>'+
+    '<div class="card"><h3>💰 资产明细</h3>'+
+    '<div class="sr"><span class="l">📊 股票</span><span class="v">'+fmt(G.inv.stocks)+'</span></div>'+
+    '<div class="sr"><span class="l">📉 基金</span><span class="v">'+fmt(G.inv.fund)+'</span></div>'+
+    '<div class="sr"><span class="l">🪙 虚拟币</span><span class="v">'+fmt(G.inv.crypto)+'</span></div>'+
+    '<div class="sr"><span class="l">🏠 房产</span><span class="v">'+fmt(G.inv.house)+'</span></div>'+
+    '<div class="sr"><span class="l">💰 存款</span><span class="v">'+fmt(G.inv.sav)+'</span></div>'+
+    '<div class="sr"><span class="l">🏦 房贷</span><span class="v" style="color:var(--accent)">'+fmt(G.inv.hl)+'</span></div>'+
+    '<div class="sr"><span class="l">📜 被动收入</span><span class="v">'+fmt(G.roy)+'/年</span></div>'+
+    '</div>'+
+    '<div class="btn-rw"><button class="btn btn-g btn-sm" onclick="buyLux()">👔奢侈品</button><button class="btn btn-w btn-sm" onclick="buyCar()">🚗买车</button><button class="btn btn-a btn-sm" onclick="buyTrav()">✈️旅游</button>'+(a>=60&&!G.retired?'<button class="btn btn-p btn-sm" onclick="retire()">🏖️退休</button>':'')+'</div>';
+}
+function rCa(p){
+    var ind=IND[G.ind];
+    p.innerHTML=
+    '<div class="card"><h3>💼 职业</h3>'+
+    '<div class="sr"><span class="l">行业</span><span class="v">'+ind.name+'</span></div>'+
+    '<div class="sr"><span class="l">职位</span><span class="v">'+G.jt+' Lv.'+G.jl+'/10</span></div>'+
+    '<div class="sr"><span class="l">年薪</span><span class="v">'+fmt(G.asal)+'</span></div>'+
+    '<div class="sr"><span class="l">绩效</span><span class="v">'+G.perf+'/100</span></div>'+
+    '<div class="bar"><div class="bar-b"><div class="bar-f bar-pf" style="width:'+G.perf+'%"></div></div></div>'+
+    '<div class="sr"><span class="l">本职位</span><span class="v">'+G.mal+'月 (需'+(G.jl<10?PM[G.jl]:'-')+'月)</span></div>'+
+    '<div class="bar"><div class="bar-b"><div class="bar-f bar-e" style="width:'+Math.min(100,G.mal/Math.max(1,(G.jl<10?PM[G.jl]:1))*100)+'%"></div></div></div>'+
+    '<div class="sr"><span class="l">晋升需绩效</span><span class="v">≥'+(G.jl<10?PP[G.jl]:'-')+'</span></div>'+
+    '<div class="sr"><span class="l">总工龄</span><span class="v">'+(G.twm/12).toFixed(1)+'年</span></div>'+
+    (G.retired?'<div class="sr"><span class="l">退休金</span><span class="v">'+fmt(G.pension)+'/年</span></div>':'')+
+    '</div>'+
+    '<div class="card"><h3>🎯 操作</h3>'+
+    '<button class="btn btn-a btn-bl" onclick="workHard()"'+(G.retired?'disabled':'')+'>💪 努力工作(培训)</button>'+
+    '<p class="dim">花钱提升绩效，年限+绩效达标自动晋升</p>'+
+    '<button class="btn btn-g btn-bl" onclick="jobHop()"'+(G.retired||G.mal<12?'disabled':'')+'>🔄 跳槽(≥1年+人脉≥15)</button>'+
+    '<button class="btn btn-w btn-bl" onclick="biz()"'+(G.retired||G.jl<3||G.twm<60?'disabled':'')+'>🚀 创业(≥Lv.3+工龄5年)</button></div>';
+}
+function rSi(p){
+    var nm={writing:'✍️ 自媒体',ecommerce:'🛒 电商',freelance:'💻 外包'};
+    var ks=['writing','ecommerce','freelance'],h='<div class="card"><h3>📱 副业</h3>';
+    for(var i=0;i<ks.length;i++){
+        var k=ks[i],s=G.sh[k];
+        h+='<div class="cc"><b>'+nm[k]+'</b><p class="dim">'+(s.act?'✅ 运营':'❌ 未启动')+' | 估值:'+fmt(s.val)+' | 年收入:'+fmt(s.inc)+'</p>';
+        if(!s.act)h+='<button class="btn btn-sm btn-s" onclick="sSide(\''+k+'\')">启动 ¥'+(SC[k]/10000).toFixed(1)+'万</button>';
+        else h+='<button class="btn btn-sm btn-g" onclick="uSide(\''+k+'\')">升级</button>';
+        h+='</div>';
+    }
+    h+='</div><div class="card"><button class="btn btn-g btn-bl" onclick="patent()">📜 申请专利 ¥5万</button><p class="dim">被动收入¥1~3万/年 | 当前:'+fmt(G.roy)+'/年</p></div>';
+    p.innerHTML=h;
+}
+function rIv(p){
+    var inv=G.inv;
+    p.innerHTML='<div class="card"><h3>📈 投资</h3>'+
+    '<div class="sr"><span class="l">📊 股票</span><span class="v">'+fmt(inv.stocks)+' <button class="btn btn-sm btn-a" onclick="invTrade(\'stocks\')">交易</button></span></div>'+
+    '<div class="sr"><span class="l">📉 基金</span><span class="v">'+fmt(inv.fund)+' <button class="btn btn-sm btn-a" onclick="invTrade(\'fund\')">交易</button></span></div>'+
+    '<div class="sr"><span class="l">🪙 虚拟币</span><span class="v">'+fmt(inv.crypto)+' <button class="btn btn-sm btn-a" onclick="invTrade(\'crypto\')">交易</button></span></div>'+
+    '<div class="sr"><span class="l">🏠 房产</span><span class="v">'+fmt(inv.house)+' <button class="btn btn-sm btn-a" onclick="invTrade(\'house\')">购房</button></span></div>'+
+    '<div class="sr"><span class="l">💰 存款(2%/年)</span><span class="v">'+fmt(inv.sav)+' <button class="btn btn-sm btn-a" onclick="invTrade(\'sav\')">存取</button></span></div>'+
+    '<div class="sr"><span class="l">🏦 房贷</span><span class="v" style="color:var(--accent)">'+fmt(inv.hl)+'</span></div></div>';
+}
+function rFa(p){
+    var h='<div class="card"><h3>👨‍👩‍👧 家庭</h3><div class="sr"><span class="l">婚姻</span><span class="v">'+(G.married?'已婚💑':'单身')+'</span></div>';
+    if(G.married)h+='<div class="sr"><span class="l">配偶年薪</span><span class="v">'+fmt(G.spSal)+'</span></div>';
+    if(!G.married)h+='<button class="btn btn-sm btn-g btn-bl" onclick="marry()">💍 结婚(¥3~5万,≥22岁)</button>';
+    else h+='<button class="btn btn-sm btn-a btn-bl" onclick="haveChild()"'+(G.children.length>=2?'disabled':'')+'>👶 生孩子 '+G.children.length+'/2</button>';
+    h+='</div>';
+    for(var i=0;i<G.children.length;i++){
+        var c=G.children[i],ca=childAge(c);
+        h+='<div class="card"><h4>'+c.name+' ('+ca+'岁)</h4><p class="dim">阶段:'+c.stage+' | 智力:'+c.int+' | 教育投入:'+fmt(c.eduInv)+'</p>';
+        if(c.gkScore)h+='<p class="dim">📝 高考:'+c.gkScore+'分 → '+c.uni+'</p>';
+        if(c.stage==='graduated')h+='<p class="dim" style="color:var(--green);">💰 年收入:'+fmt(c.ainc)+'</p>';
+        if(c.stage!=='graduated')h+='<button class="btn btn-sm btn-a" onclick="eduChild('+i+')">📚 教育投入¥1万</button>';
+        h+='</div>';
+    }
+    p.innerHTML=h;
+}
+function rSo(p){
+    p.innerHTML='<div class="card"><h3>🤝 社交</h3><div class="sr"><span class="l">人脉</span><span class="v">'+G.rep+'/100</span></div><div class="sr"><span class="l">旅游</span><span class="v">'+G.travel+'次</span></div><div class="sr"><span class="l">车辆</span><span class="v">'+G.veh.length+'辆</span></div></div>'+
+    '<div class="card"><h3>🎯 活动</h3><button class="btn btn-a btn-bl" onclick="socAct()">🤝 社交活动(¥5千~2万)</button>'+
+    '<button class="btn btn-g btn-bl" onclick="mentor()"'+(G.rep<50?'disabled':'')+'>👨‍🏫 找导师(人脉≥50)</button>'+
+    '<button class="btn btn-w btn-bl" onclick="club()"'+(G.rep<70?'disabled':'')+'>🏛️ 高端俱乐部(人脉≥70)</button></div>';
+}
+
+// ==================== 全局UI ====================
+function renderAll(){
+    if(G.phase==='hs')renderHS();
+    else if(G.phase==='col')renderCol();
+    else renderWork();
+}
+function renderHS(){
+    var ca=document.getElementById('ca'),a=age();
+    var prev=COLLEGES.filter(function(c){return G.score>=c.minScore;});
+    var best=prev.length>0?prev[0]:null;
+    var act=G.curAct;
+    ca.innerHTML=
+    '<div class="card"><h3>🎒 高中阶段</h3><p>'+sy()+' · '+sem()+' | '+a+'岁</p><p class="dim">江苏省单招备考 · 只能考江苏大专</p><p style="color:var(--gold);">🎯 当前模式: <b>'+({'study':'📚 学习','phone':'📱 凌晨玩手机','rest':'😴 休息'})[act]+'</b> → 点底部按钮推进</p></div>'+
+    '<div class="card"><h3>📊 数据</h3>'+
+    '<div class="sr"><span class="l">📖 成绩</span><span class="v">'+G.score+'/750</span></div><div class="bar"><div class="bar-b"><div class="bar-f bar-s" style="width:'+(G.score/750*100)+'%"></div></div></div>'+
+    '<div class="sr"><span class="l">⚡ 精力</span><span class="v">'+G.energy+'/100</span></div><div class="bar"><div class="bar-b"><div class="bar-f bar-e" style="width:'+G.energy+'%"></div></div></div>'+
+    '<div class="sr"><span class="l">😊 快乐</span><span class="v">'+G.happy+'/100</span></div><div class="bar"><div class="bar-b"><div class="bar-f bar-h" style="width:'+G.happy+'%"></div></div></div>'+
+    '<div class="sr"><span class="l">📱 手机成瘾</span><span class="v" style="color:'+(G.addict>50?'var(--accent)':'var(--text2)')+'">'+G.addict+'/100'+(G.addict>50?' ⚠':'')+'</span></div>'+
+    '</div>'+
+    '<div class="card"><h3>📝 选择行动模式</h3>'+
+    '<button class="btn btn-bl '+(act==='study'?'btn-p':'btn-a')+'" onclick="G.curAct=\'study\';updateUI();" '+(G.energy<5?'disabled':'')+'>'+(act==='study'?'✅ ':'')+'📚 努力学习 (精力-6~13, 成绩+15~32)</button>'+
+    '<button class="btn btn-bl '+(act==='phone'?'btn-p':'btn-w')+'" onclick="G.curAct=\'phone\';updateUI();">'+(act==='phone'?'✅ ':'')+'📱 凌晨4点偷偷玩手机 (快乐↑, 成瘾↑)</button>'+
+    '<button class="btn btn-bl '+(act==='rest'?'btn-p':'btn-a')+'" onclick="G.curAct=\'rest\';updateUI();">'+(act==='rest'?'✅ ':'')+'😴 好好休息 (精力+25~40)</button>'+
+    '<p class="dim" style="margin-top:4px;">👆 选好模式后点底部 <b>▶ 按钮</b> 逐月推进</p></div>'+
+    '<div class="card"><h3>🏫 成绩预览</h3><p class="dim">当前约可报考:</p>'+
+    (best?'<p>🏫 <b>'+best.name+'</b> <span class="ctag">'+best.city+'</span> (共'+prev.length+'所)</p>':'<p style="color:var(--accent);">成绩不足！</p>')+
+    '</div>'+
+    (a>=18?'<div class="card" style="border:2px solid var(--gold);"><h3>🎯 参加单招</h3><p class="dim">准备好后点击下方按钮</p><button class="btn btn-g btn-bl" onclick="exam()">📝 参加江苏省单招考试</button></div>':'');
+}
+function renderCol(){
+    var ca=document.getElementById('ca'),pct=Math.round(G.colM/36*100);
+    var act=G.colAct;
+    ca.innerHTML=
+    '<div class="card"><h3>🎓 大专在读</h3><p>🏫 <b>'+G.college.name+'</b> <span class="ctag">'+G.college.city+'</span></p><p>📖 '+(G.major||'未选专业')+' | '+sy()+'</p><p>第'+(G.colM+1)+'/36个月 ('+(36-G.colM)+'个月后毕业)</p><div class="bar"><div class="bar-b"><div class="bar-f bar-s" style="width:'+pct+'%"></div></div></div><p style="color:var(--gold);">🎯 当前模式: <b>'+({'study':'📚 学习','social':'🎉 社团','work':'💼 兼职'})[act]+'</b> → 点底部按钮推进</p></div>'+
+    '<div class="card"><h3>📊 学业</h3><div class="sr"><span class="l">📊 GPA</span><span class="v">'+G.gpa.toFixed(2)+'/4.0</span></div><div class="bar"><div class="bar-b"><div class="bar-f bar-e" style="width:'+(G.gpa/4*100)+'%"></div></div></div><div class="sr"><span class="l">💰 存款</span><span class="v">'+fmt(G.money)+'</span></div></div>'+
+    (!G.major?'<div class="card" style="border:2px solid var(--gold);"><button class="btn btn-g btn-bl" onclick="showMajorSelect()">📖 选择专业</button></div>':
+    '<div class="card"><h3>📝 选择行动模式</h3>'+
+    '<button class="btn btn-bl '+(act==='study'?'btn-p':'btn-a')+'" onclick="G.colAct=\'study\';updateUI();">'+(act==='study'?'✅ ':'')+'📚 专心学习 (GPA↑)</button>'+
+    '<button class="btn btn-bl '+(act==='social'?'btn-p':'btn-a')+'" onclick="G.colAct=\'social\';updateUI();">'+(act==='social'?'✅ ':'')+'🎉 参加社团 (人脉↑)</button>'+
+    '<button class="btn btn-bl '+(act==='work'?'btn-p':'btn-g')+'" onclick="G.colAct=\'work\';updateUI();">'+(act==='work'?'✅ ':'')+'💼 兼职打工 (赚钱↑)</button>'+
+    '<p class="dim" style="margin-top:4px;">👆 选好模式后点底部 <b>▶ 按钮</b> 逐月推进 | ⏩ 半年快进</p></div>');
+}
+function renderWork(){
+    document.getElementById('goalBar').style.display='block';
+    document.getElementById('tnav').style.display='flex';
+    var ap=document.querySelector('.tp.active');
+    if(ap)render(ap.id.replace('tp-',''));
+}
+
+function updateUI(){
+    var a=age();
+    document.getElementById('ad').textContent=a+'岁';
+    document.getElementById('pd').textContent=G.phase==='hs'?'🎒 高中':G.phase==='col'?'🎓 大专':'💼 职场';
+    document.getElementById('md').textContent=G.tm+'个月';
+    document.getElementById('dd').textContent=(G.phase==='hs'?sy():G.phase==='col'?'大专'+(Math.floor(G.colM/12)+1):'工作')+' · '+sem();
+    document.getElementById('mny').textContent=fmt(G.money);
+    document.getElementById('sal').textContent=G.phase==='work'?'年薪 '+fmt(G.asal+G.pension):G.phase==='col'?'GPA '+G.gpa.toFixed(2):'成绩 '+G.score;
+
+    if(G.phase==='work'){
+        var pct=Math.min(100,Math.max(0,(G.money/1e8)*100));
+        document.getElementById('gp').textContent=pct.toFixed(2)+'%';
+        document.getElementById('gf').style.width=pct+'%';
+    }
+
+    if(G.over){var b=document.getElementById('btnAdv');b.textContent='结束';b.disabled=true;b.style.opacity='0.5';}
+    else{
+        var ab=document.getElementById('btnAdv');
+        if(G.phase==='hs'){ab.textContent='▶ '+({'study':'📚 学习','phone':'📱 玩手机','rest':'😴 休息'})[G.curAct]+' (下月)';}
+        else if(G.phase==='col'){ab.textContent='▶ '+({'study':'📚 学习','social':'🎉 社团','work':'💼 兼职'})[G.colAct]+' (下月)';}
+        else{ab.textContent='▶ 下个月';}
+    }
+
+    renderAll();
+    sv();
+}
+
+// ==================== 标签系统（工作阶段） ====================
+function initTabs(){
+    var tabs=[{id:'overview',l:'📊 概况'},{id:'career',l:'💼 职业'},{id:'side',l:'📱 副业'},{id:'invest',l:'📈 投资'},{id:'family',l:'👨‍👩‍👧 家庭'},{id:'social',l:'🤝 社交'}];
+    var n=document.getElementById('tnav'),h='';
+    for(var i=0;i<tabs.length;i++)h+='<button data-tab="'+tabs[i].id+'" class="'+(tabs[i].id==='overview'?'active':'')+'">'+tabs[i].l+'</button>';
+    n.innerHTML=h;
+    n.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){switchTab(b.dataset.tab);});});
+}
+
+function init(){
+    document.getElementById('btnAdv').addEventListener('click',function(){advance();});
+    document.getElementById('btnFY').addEventListener('click',function(){
+        if(G.phase==='hs'){toast('高中阶段请逐月操作','info');return;}
+        fastFwd(6);
+    });
+    document.getElementById('goalBar').style.display='none';
+    document.getElementById('tnav').style.display='none';
+
+    var hs=!!localStorage.getItem('jsdx2');
+    if(hs){mod('📂 存档','<p>读取之前的存档？</p>',[{text:'📂 读档',cls:'btn-g',cb:function(){loadGame();updateUI();}},{text:'🆕 新游戏',cls:'btn-a',cb:function(){showIntro();}}]);}
+    else{showIntro();}
+    updateUI();
+}
+function showIntro(){
+    mod('🎒 江苏单招 · 一亿小目标',
+        '<p>你是一名<b>16岁江苏高一学生</b></p><p>📖 高中：只能<b>学习</b>或<b>凌晨4点玩手机</b></p><p>📝 18岁参加<b>江苏单招</b>→录取江苏大专</p><p>🎓 选专业 → 大专毕业 → <b>进入职场</b></p><p>💰 职场目标：赚到<b>¥1亿</b>！</p><p style="color:var(--gold);">🏫 收录江苏 <b>'+COLLEGES.length+'</b> 所大专 | 📖 '+Object.keys(MAJORS).length+' 个专业</p>',
+    [{text:'🚀 开始！',cls:'btn-p',cb:function(){updateUI();}}]);
+}
+
+initTabs();
+init();
+console.log('🎒 江苏单招·一亿小目标 就绪！');
+console.log('🏫 '+COLLEGES.length+'所江苏大专 | 📖 '+Object.keys(MAJORS).length+'个专业');
+</script>
+</body>
+</html>
